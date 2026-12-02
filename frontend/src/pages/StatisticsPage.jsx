@@ -1,0 +1,93 @@
+import { getCollectionStatistics } from './collectionStatistics.js'
+
+const percentFormat = new Intl.NumberFormat('ru-RU', {
+  maximumFractionDigits: 2,
+})
+
+export default function StatisticsPage({ items = [] }) {
+  const {
+    total,
+    active,
+    expiringSoon,
+    expired,
+    expiredPercent,
+    unknownExpiration,
+    categoryCounts,
+    monthCounts,
+  } = getCollectionStatistics(items)
+
+  const activePercent = total === 0 ? 0 : Math.round((active / total) * 100)
+  const maxCategoryCount = Math.max(1, ...categoryCounts.map(({ count }) => count))
+  const maxMonthCount = Math.max(1, ...monthCounts.map(({ count }) => count))
+
+  return (
+    <main className="statistics-page">
+      <header className="statistics-header">
+        <p>Обзор коллекции</p>
+        <h1>Стати<span>стика</span></h1>
+      </header>
+
+      {total === 0 && (
+        <p className="statistics-empty">В коллекции пока нет средств.</p>
+      )}
+
+      <dl className="statistics-totals">
+        <div>
+          <dt>Всего средств</dt>
+          <dd>{total}</dd>
+        </div>
+        <div>
+          <dt>Просрочено</dt>
+          <dd>{expired}</dd>
+        </div>
+        <div>
+          <dt>Истекают за 30 дней</dt>
+          <dd>{expiringSoon}</dd>
+        </div>
+      </dl>
+
+      <section className="statistics-status">
+        <h2>Состояние полки</h2>
+        <p>{activePercent}% в порядке</p>
+
+        <ul className="statistics-legend">
+          <li>Действуют: {active}</li>
+          <li>Скоро истекают: {expiringSoon}</li>
+          <li>Просрочены: {expired}</li>
+          {unknownExpiration > 0 && <li>Срок неизвестен: {unknownExpiration}</li>}
+        </ul>
+
+        <p>Доля просроченных средств: {percentFormat.format(expiredPercent)}%</p>
+      </section>
+
+      <div className="statistics-details">
+        <section>
+          <h2>По категориям</h2>
+          <ul className="statistics-categories">
+            {categoryCounts.map(({ id, name, count }) => (
+              <li key={id}>
+                <span>{name}</span>
+                <meter min={0} max={maxCategoryCount} value={count} aria-label={name} />
+                <strong>{count}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2>Ближайший год</h2>
+          <p>Сколько средств истекает каждый месяц</p>
+          <ul className="statistics-months">
+            {monthCounts.map(({ key, label, count }) => (
+              <li key={key}>
+                <span>{label}</span>
+                <meter min={0} max={maxMonthCount} value={count} aria-label={label} />
+                <strong>{count}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </main>
+  )
+}
