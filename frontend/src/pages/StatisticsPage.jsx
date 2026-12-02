@@ -1,5 +1,7 @@
 import { getCollectionStatistics } from './collectionStatistics.js'
 
+import './StatisticsPage.css'
+
 const percentFormat = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 2,
 })
@@ -50,6 +52,13 @@ export default function StatisticsPage({ items = [] }) {
         <h2>Состояние полки</h2>
         <p>{activePercent}% в порядке</p>
 
+        <div className="statistics-bar" aria-hidden="true">
+  <span className="statistics-bar-active" style={{ flexGrow: active }} />
+  <span className="statistics-bar-soon" style={{ flexGrow: expiringSoon }} />
+  <span className="statistics-bar-expired" style={{ flexGrow: expired }} />
+  <span style={{ flexGrow: unknownExpiration }} />
+</div>
+        
         <ul className="statistics-legend">
           <li>Действуют: {active}</li>
           <li>Скоро истекают: {expiringSoon}</li>
