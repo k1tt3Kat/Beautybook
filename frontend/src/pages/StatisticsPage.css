@@ -178,6 +178,13 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  
+@media (max-width: 360px) {
+  .statistics-months span {
+    writing-mode: vertical-rl;
+    align-self: start;
+  }
+}
 
   .statistics-months li {
     font-size: 0.6rem;
