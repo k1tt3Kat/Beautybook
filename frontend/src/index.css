@@ -1,0 +1,50 @@
+
+:root {
+  font-family: 'Manrope', sans-serif;
+  color: #111111;
+  background: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-primary: #df0075;
+  --color-secondary: #ffcce5;
+  --color-surface: #f3f3f3;
+  --color-text: #111111;
+  --color-text-secondary: #818181;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  padding: 32px;
+}
+
+h1 {
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
