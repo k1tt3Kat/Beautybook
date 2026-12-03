@@ -2,6 +2,17 @@ import { getCollectionStatistics } from './collectionStatistics.js'
 
 import './StatisticsPage.css'
 
+const categoryIcons = {
+  1: '01-skincare.png',
+  2: '02-face-makeup.png',
+  3: '03-eyes-brows.png',
+  4: '04-lips.png',
+  5: '05-body-care.png',
+  6: '06-hair-care.png',
+  7: '07-spf.png',
+  8: '08-fragrance.png',
+}
+
 const percentFormat = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 2,
 })
@@ -53,12 +64,12 @@ export default function StatisticsPage({ items = [] }) {
         <p>{activePercent}% в порядке</p>
 
         <div className="statistics-bar" aria-hidden="true">
-  <span className="statistics-bar-active" style={{ flexGrow: active }} />
-  <span className="statistics-bar-soon" style={{ flexGrow: expiringSoon }} />
-  <span className="statistics-bar-expired" style={{ flexGrow: expired }} />
-  <span style={{ flexGrow: unknownExpiration }} />
-</div>
-        
+          <span className="statistics-bar-active" style={{ flexGrow: active }} />
+          <span className="statistics-bar-soon" style={{ flexGrow: expiringSoon }} />
+          <span className="statistics-bar-expired" style={{ flexGrow: expired }} />
+          <span style={{ flexGrow: unknownExpiration }} />
+        </div>
+
         <ul className="statistics-legend">
           <li>Действуют: {active}</li>
           <li>Скоро истекают: {expiringSoon}</li>
@@ -75,7 +86,15 @@ export default function StatisticsPage({ items = [] }) {
           <ul className="statistics-categories">
             {categoryCounts.map(({ id, name, count }) => (
               <li key={id}>
-                <span>{name}</span>
+                <span className="statistics-category-label">
+                  <img
+                    src={`${import.meta.env.BASE_URL}category-icons/${categoryIcons[id]}`}
+                    alt=""
+                    width="52"
+                    height="52"
+                  />
+                  {name}
+                </span>
                 <meter min={0} max={maxCategoryCount} value={count} aria-label={name} />
                 <strong>{count}</strong>
               </li>
