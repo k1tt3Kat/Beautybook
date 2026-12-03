@@ -88,7 +88,7 @@ export default function StatisticsPage({ items = [] }) {
               <li key={id}>
                 <span className="statistics-category-label">
                   <img
-                    src={`${import.meta.env.BASE_URL}category-icons/${categoryIcons[id]}`}
+                    src={`${import.meta.env.BASE_URL}${categoryIcons[id]}`}
                     alt=""
                     width="52"
                     height="52"
