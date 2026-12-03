@@ -80,32 +80,26 @@ res.cookie('beautybook_session', token, {
 });
 
 // Тут в профиле находится по кэшу сессия
-app.get('/api/auth/me', async (req, res) => {
+async function requireSession(req, res, next) {
   const cookie = req.get('Cookie') ?? '';
   const token = cookie.match(/(?:^|;\s*)beautybook_session=([a-f0-9]{64})(?=;|$)/)?.[1];
+  if (!token) return res.status(401).json({ message: 'Сначала войди в аккаунт.' });
 
-  if (!token) {
+  const tokenHash = createHash('sha256').update(token).digest('hex');
+  const session = await prisma.session.findUnique({
+    where: { tokenHash },
+    include: { user: { select: { id: true, username: true, email: true } } },
+  });
+  if (!session || session.expiresAt <= new Date()) {
     return res.status(401).json({ message: 'Сначала войди в аккаунт.' });
   }
 
-  try {
-    const tokenHash = createHash('sha256').update(token).digest('hex');
-    const session = await prisma.session.findUnique({
-      where: { tokenHash },
-      include: {
-        user: { select: { id: true, username: true, email: true } },
-      },
-    });
+  req.user = session.user;
+  next();
+}
 
-    if (!session || session.expiresAt <= new Date()) {
-      return res.status(401).json({ message: 'Сначала войди в аккаунт.' });
-    }
-
-    return res.json(session.user);
-  } catch (error) {
-    console.error('Ошибка проверки сессии:', error.code ?? error.name);
-    return res.status(500).json({ message: 'Не удалось проверить сессию.' });
-  }
+app.get('/api/auth/me', requireSession, (req, res) => {
+  res.json(req.user);
 });
 
 // Выход из аккаунта, удаление кэша
@@ -131,10 +125,6 @@ app.post('/api/auth/logout', async (req, res) => {
     console.error('Ошибка выхода:', error.code ?? error.name);
     return res.status(500).json({ message: 'Не удалось выйти из аккаунта.' });
   }
-});
-
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
 });
 
 // Регистрация
@@ -188,4 +178,29 @@ app.post('/api/auth/register', async (req, res) => {
     console.error('Ошибка регистрации:', error.code ?? error.name);
     return res.status(500).json({ message: 'Не удалось создать пользователя.' });
   }
+});
+app.use('/api', require('./collection-router')(prisma, requireSession));
+
+app.use((req, res) => res.status(404).json({ message: 'Маршрут не найден.' }));
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  if (error.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Некорректный JSON.' });
+  }
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ message: 'Запрос слишком большой.' });
+  }
+  if (error.code === 'P2003') {
+    return res.status(400).json({ message: 'Категория не найдена.' });
+  }
+  if (error.code === 'P2025') {
+    return res.status(404).json({ message: 'Средство не найдено.' });
+  }
+  console.error('Ошибка запроса:', error.code ?? error.name);
+  return res.status(500).json({ message: 'Не удалось обработать запрос.' });
+});
+
+app.listen(port, () => {
+  console.log('Server running on port ' + port);
 });
