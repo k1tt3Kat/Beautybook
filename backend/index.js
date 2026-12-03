@@ -79,7 +79,7 @@ res.cookie('beautybook_session', token, {
   }
 });
 
-// Тут в профиле находится по кэшу сессия
+// Проверка сессии по куки
 async function requireSession(req, res, next) {
   const cookie = req.get('Cookie') ?? '';
   const token = cookie.match(/(?:^|;\s*)beautybook_session=([a-f0-9]{64})(?=;|$)/)?.[1];
@@ -98,6 +98,7 @@ async function requireSession(req, res, next) {
   next();
 }
 
+// Показ профиля после входа
 app.get('/api/auth/me', requireSession, (req, res) => {
   res.json(req.user);
 });
@@ -179,10 +180,13 @@ app.post('/api/auth/register', async (req, res) => {
     return res.status(500).json({ message: 'Не удалось создать пользователя.' });
   }
 });
+// Подключение запросов для коллекции и категорий
 app.use('/api', require('./collection-router')(prisma, requireSession));
 
+// Ошибка, если такого адреса нет
 app.use((req, res) => res.status(404).json({ message: 'Маршрут не найден.' }));
 
+// Обработка ошибок в запросах
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   if (error.type === 'entity.parse.failed') {
@@ -191,9 +195,11 @@ app.use((error, req, res, next) => {
   if (error.type === 'entity.too.large') {
     return res.status(413).json({ message: 'Запрос слишком большой.' });
   }
+  // Ошибка, если выбранной категории нет в базе
   if (error.code === 'P2003') {
     return res.status(400).json({ message: 'Категория не найдена.' });
   }
+  // Ошибка, если средство не найдено у этого пользователя
   if (error.code === 'P2025') {
     return res.status(404).json({ message: 'Средство не найдено.' });
   }
