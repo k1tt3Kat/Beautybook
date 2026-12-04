@@ -1,0 +1,285 @@
+:root {
+  --bb-bg: #ffffff;
+  --bb-surface: #ffffff;
+  --bb-surface-alt: #fdf2f8;
+  --bb-ink: #0f0f11;
+  --bb-muted: #5c5c66;
+  --bb-border: #141417;
+  --bb-accent: #e6007e;
+  --bb-accent-hover: #c4006b;
+  --bb-valid-bg: #ecfdf3;
+  --bb-valid-ink: #067647;
+  --bb-soon-bg: #fffbeb;
+  --bb-soon-ink: #b54708;
+  --bb-exp-bg: #fef2f2;
+  --bb-exp-ink: #b42318;
+}
+
+.bb-collection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--bb-ink);
+}
+
+.bb-collection-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bb-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--bb-border);
+  background: var(--bb-bg);
+  color: var(--bb-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bb-filter-chip:hover {
+  background: var(--bb-surface-alt);
+}
+
+.bb-filter-chip.is-active {
+  background: var(--bb-accent);
+  border-color: var(--bb-accent);
+  color: #ffffff;
+}
+
+.bb-filter-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.bb-filter-chip.is-active .bb-filter-count {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.bb-btn {
+  border: 1.5px solid var(--bb-border);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.bb-btn--primary {
+  background: var(--bb-accent);
+  border-color: var(--bb-accent);
+  color: #ffffff;
+}
+
+.bb-btn--primary:hover {
+  background: var(--bb-accent-hover);
+  border-color: var(--bb-accent-hover);
+}
+
+.bb-btn--ghost,
+.bb-btn--danger-ghost {
+  background: transparent;
+  color: var(--bb-ink);
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.bb-btn--danger-ghost {
+  border-color: #d92d20;
+  color: #b42318;
+}
+
+.bb-form-card {
+  border: 2px solid var(--bb-border);
+  background: var(--bb-surface-alt);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bb-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--bb-accent);
+  margin-bottom: 4px;
+}
+
+.bb-form-card__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.bb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.bb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bb-field__label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bb-field input,
+.bb-field select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--bb-border);
+  background: #ffffff;
+  color: var(--bb-ink);
+  font-size: 14px;
+}
+
+.bb-form-error {
+  padding: 10px 14px;
+  border: 1.5px solid #b42318;
+  background: var(--bb-exp-bg);
+  color: var(--bb-exp-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bb-form-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.bb-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.bb-card {
+  border: 2px solid var(--bb-border);
+  background: var(--bb-surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bb-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bb-card__category {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bb-muted);
+}
+
+.bb-status-badge {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.bb-status-badge--valid {
+  background: var(--bb-valid-bg);
+  color: var(--bb-valid-ink);
+}
+
+.bb-status-badge--expiring_soon {
+  background: var(--bb-soon-bg);
+  color: var(--bb-soon-ink);
+}
+
+.bb
+
+
+s-badge--expired {
+  background: var(--bb-exp-bg);
+  color: var(--bb-exp-ink);
+}
+
+.bb-card__brand {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bb-accent);
+}
+
+.bb-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.bb-card__footer {
+  border-top: 1px solid #e5e5ea;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bb-card__expiry {
+  display: flex;
+  flex-direction: column;
+}
+
+.bb-card__expiry-label {
+  font-size: 11px;
+  color: var(--bb-muted);
+}
+
+.bb-card__expiry-date {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.bb-card__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.bb-empty-state {
+  border: 1.5px dashed var(--bb-border);
+  padding: 32px;
+  text-align: center;
+  color: var(--bb-muted);
