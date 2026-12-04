@@ -1,4 +1,4 @@
-Справочник из 8 категорий для BeautyBook
+-- Справочник из 8 категорий для BeautyBook MVP 
 INSERT INTO category (name)
 VALUES
   ('Уход за лицом'),
