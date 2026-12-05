@@ -1,0 +1,170 @@
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  min-height: 80px;
+  background-color: var(--color-text);
+}
+
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo-decorations {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: 6px;
+}
+
+.logo-decorations img {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.gem-pink {
+  width: 24px;
+  top: 0;
+  left: 0;
+  transform: rotate(15deg);
+}
+
+.gem-blue {
+  width: 12px;
+  top: 14px;
+  right: 0;
+}
+
+.gem-round {
+  width: 14px;
+  bottom: 0;
+  right: 4px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-link {
+  color: #aaaaaa;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 28px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  border-bottom-color: var(--color-primary);
+}
+
+.header-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 16px 4%;
+    gap: 16px;
+  }
+
+  .header-logo {
+    font-size: 24px;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    padding: 12px 0;
+  }
+
+  .header-avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@keyframes gem-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes gem-sway {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+
+  50% {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes gem-shine {
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+.gem-pink {
+  animation: gem-sway 4s ease-in-out infinite;
+}
+
+.gem-blue {
+  animation: gem-float 3s ease-in-out infinite;
+}
+
+.gem-round {
+  animation: gem-shine 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-decorations img {
+    animation: none;
+  }
+}
