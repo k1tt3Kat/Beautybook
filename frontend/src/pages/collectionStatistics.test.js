@@ -16,10 +16,10 @@ test('Пустая коллекция даёт нулевые показател
 
 test('Сроки сегодня и через 30 дней считаются истекающими', () => {
   const items = [
-    { category_id: 1, expiration_date: '2026-12-03' },
-    { category_id: 1, expiration_date: '2026-12-04' },
-    { category_id: 3, expiration_date: '2027-01-03' },
-    { category_id: 6, expiration_date: '2027-01-04' },
+    { categoryId: 1, expirationDate: '2026-12-03' },
+    { categoryId: 1, expirationDate: '2026-12-04' },
+    { categoryId: 3, expirationDate: '2027-01-03' },
+    { categoryId: 6, expirationDate: '2027-01-04' },
   ]
   const stats = getCollectionStatistics(items, today)
 
@@ -32,9 +32,9 @@ test('Сроки сегодня и через 30 дней считаются и�
 
 test('Средства группируются по категориям и месяцам', () => {
   const items = [
-    { category_id: 1, expiration_date: '2026-12-15' },
-    { category_id: 1, expiration_date: '2027-01-15' },
-    { category_id: 8, expiration_date: '2027-01-20' },
+    { categoryId: 1, expirationDate: '2026-12-15' },
+    { categoryId: 1, expirationDate: '2027-01-15' },
+    { categoryId: 8, expirationDate: '2027-01-20' },
   ]
   const stats = getCollectionStatistics(items, today)
 
