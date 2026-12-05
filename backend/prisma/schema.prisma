@@ -5,3 +5,46 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id           Int            @id @default(autoincrement()) @map("user_id")
+  username     String         @db.VarChar(100)
+  email        String         @unique @db.VarChar(255)
+  passwordHash String         @map("password_hash")
+  items        CosmeticItem[]
+  sessions Session[]
+
+  @@map("app_user")
+}
+
+model Category {
+  id    Int            @id @default(autoincrement()) @map("category_id")
+  name  String         @unique @db.VarChar(100)
+  items CosmeticItem[]
+
+  @@map("category")
+}
+
+model CosmeticItem {
+  id             Int      @id @default(autoincrement()) @map("item_id")
+  userId         Int      @map("user_id")
+  categoryId     Int      @map("category_id")
+  name           String   @db.VarChar(255)
+  brand          String?  @db.VarChar(100)
+  expirationDate DateTime @map("expiration_date") @db.Date
+
+  user     User     @relation(fields: [userId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
+
+  @@map("cosmetic_item")
+}
+
+model Session {
+  tokenHash String   @id @map("token_hash")
+  userId    Int      @map("user_id")
+  expiresAt DateTime @map("expires_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("app_session")
+}
