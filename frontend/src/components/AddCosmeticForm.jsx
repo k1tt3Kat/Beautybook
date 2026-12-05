@@ -6,6 +6,7 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
   const [expirationDate, setExpirationDate] = useState('');
   const [error, setError] = useState('');
+
   useEffect(() => {
     if (!categoryId && categories.length > 0) {
       setCategoryId(categories[0].id);
@@ -97,6 +98,7 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
             }}
           />
         </label>
+
         <label className="bb-field">
           <span className="bb-field__label">Категория *</span>
           <select
@@ -136,11 +138,8 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
           <button
             type="button"
             className="bb-btn bb-btn--ghost"
-            onClick=
-}
-
-
-disabled={isSubmitting}
+            onClick={onCancel}
+            disabled={isSubmitting}
           >
             Отмена
           </button>
@@ -150,9 +149,9 @@ disabled={isSubmitting}
           className="bb-btn bb-btn--primary"
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'Сохраняем ' : '+ Добавить средство'}
+          {isSubmitting ? 'Сохраняем...' : '+ Добавить средство'}
         </button>
       </div>
     </form>
   );
-}{onCancel
+}
