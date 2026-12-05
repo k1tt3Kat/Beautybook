@@ -18,6 +18,11 @@
     "express": "^5.3.0",
     "pg": "^8.23.1"
   },
+  "overrides": {
+  "@prisma/config": {
+    "effect": "3.22.1"
+  }
+},
   "devDependencies": {
     "prisma": "^7.10.1"
   }
