@@ -64,13 +64,13 @@ export function getCollectionStatistics(items, today = new Date()) {
   let unknownExpiration = 0
 
   for (const item of items) {
-    const category = categoriesById.get(Number(item.category_id))
+    const category = categoriesById.get(Number(item.categoryId))
 
     if (category) {
       category.count += 1
     }
 
-    const expiration = parseExpirationDate(item.expiration_date)
+    const expiration = parseExpirationDate(item.expirationDate)
 
     if (Number.isNaN(expiration)) {
       unknownExpiration += 1
@@ -90,7 +90,7 @@ export function getCollectionStatistics(items, today = new Date()) {
       active += 1
     }
 
-    const expirationMonth = monthsByKey.get(item.expiration_date.slice(0, 7))
+    const expirationMonth = monthsByKey.get(item.expirationDate.slice(0, 7))
 
     if (expirationMonth) {
       expirationMonth.count += 1
