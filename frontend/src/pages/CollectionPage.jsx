@@ -42,6 +42,25 @@ function CollectionPage() {
 
     setItems(previous => [newItem, ...previous])
   }
+    async function handleDeleteItem(id) {
+    const confirmed = window.confirm(
+      'Вы уверены, что хотите удалить средство?'
+    )
+
+    if (!confirmed) return
+
+    try {
+      await apiRequest(`/items/${id}`, {
+        method: 'DELETE'
+      })
+
+      setItems(previous =>
+        previous.filter(item => item.id !== id)
+      )
+    } catch (err) {
+      window.alert(err.message)
+    }
+  }
   return (
     <main className="collection-page">
       <section className="collection-hero">
@@ -110,6 +129,7 @@ function CollectionPage() {
           items={items}
           categories={categories}
           onCreateItem={handleCreateItem}
+          onDeleteItem={handleDeleteItem}
         />
       )}
     </main>
