@@ -26,10 +26,10 @@ export function getExpiryMeta(item) {
   }
 
   const [y, m, d] = String(item.expirationDate).slice(0, 10).split('-').map(Number);
-  const target = new Date(y, m - 1, d);
+  const targetUtc = Date.UTC(y, m - 1, d);
   const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const daysLeft = Math.round((target - today) / 86400000);
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const daysLeft = Math.round((targetUtc - todayUtc) / 86400000);
 
   if (daysLeft < 0) return STATUS_MAP.expired;
   if (daysLeft <= 30) return STATUS_MAP.expiring_soon;
