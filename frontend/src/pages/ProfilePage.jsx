@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { apiRequest } from '../api/client'
+import { getCollectionStatistics } from './collectionStatistics'
 
 import profileCover from '../assets/photos/login-cover.png'
 import collectionCover from '../assets/decorations/collection-cover.png'
@@ -34,14 +36,50 @@ function ProfilePage() {
         }
     }
 
+        const [items, setItems] = useState([])
+    const [loadingItems, setLoadingItems] = useState(true)
+    const [itemsError, setItemsError] = useState('')
+
+    useEffect(() => {
+        async function loadItems() {
+            try {
+                const data = await apiRequest('/items')
+                setItems(data)
+            } catch (err) {
+                setItemsError(err.message)
+            } finally {
+                setLoadingItems(false)
+            }
+        }
+
+        loadItems()
+    }, [])
+
+    const collectionStatistics = getCollectionStatistics(items)
+
     const statistics = {
-        total: 0,
-        expired: 0,
-        categories: 0
+        total: collectionStatistics.total,
+        expired: collectionStatistics.expired,
+        categories: collectionStatistics.categoryCounts
+            .filter(category => category.count > 0).length
     }
 
-    const nearestExpiry = null
+    const today = new Date().toISOString().slice(0, 10)
 
+    const nearestItem = items
+        .filter(item => item.expirationDate >= today)
+        .sort((a, b) =>
+            a.expirationDate.localeCompare(b.expirationDate)
+        )[0]
+
+    const nearestExpiry = nearestItem
+        ? {
+            name: nearestItem.name,
+            date: nearestItem.expirationDate.split('-').reverse().join('.')
+        }
+        : null
+    if (loadingItems) return <p>Загрузка профиля...</p>
+    if (itemsError) return <p role="alert">{itemsError}</p>
     return (
         <main className="profile-page">
 

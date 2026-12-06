@@ -1,5 +1,6 @@
 import { getCollectionStatistics } from './collectionStatistics.js'
-
+import { useState, useEffect } from 'react'
+import { apiRequest } from '../api/client'
 import './StatisticsPage.css'
 
 const categoryIcons = {
@@ -17,7 +18,28 @@ const percentFormat = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 2,
 })
 
-export default function StatisticsPage({ items = [] }) {
+export default function StatisticsPage() {
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadItems() {
+      try {
+        const data = await apiRequest('/items')
+        setItems(data)
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadItems()
+  }, [])
+
+  if (loading) return <p>Загрузка статистики...</p>
+  if (error) return <p role="alert">{error}</p>
   const {
     total,
     active,
