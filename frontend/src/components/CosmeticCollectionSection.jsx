@@ -6,12 +6,12 @@ import { AddCosmeticForm } from './AddCosmeticForm';
 export function CosmeticCollectionSection({
   items = [],
   categories = DEFAULT_CATEGORIES,
-  searchQuery = '',
   onCreateItem,
   onEditItem,
   onDeleteItem,
 }) {
   const [selectedCategoryId, setSelectedCategoryId] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [editingItem, setEditingItem] = useState(null)
   const [isSaving, setIsSaving] = useState(false);
@@ -75,6 +75,14 @@ export function CosmeticCollectionSection({
 
   return (
     <section className="bb-collection-section">
+      <input
+        type="search"
+        className="bb-search"
+        placeholder="Поиск по названию или бренду"
+        aria-label="Поиск косметики"
+        value={searchQuery}
+        onChange={e => setSearchQuery(e.target.value)}
+      />
       <div className="bb-collection-toolbar">
         <CategoryFilter
           categories={categories}

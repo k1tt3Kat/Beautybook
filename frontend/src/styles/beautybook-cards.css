@@ -304,3 +304,18 @@ s-badge--expired {
 .bb-form-card .bb-btn {
   border-radius: 5px;
 }
+
+.bb-search {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 5px;
+  background: #FAF0F5;
+  font: inherit;
+}
+
+.bb-search:focus {
+  outline: 1px solid var(--bb-accent);
+  border-color: var(--bb-accent);
+}
