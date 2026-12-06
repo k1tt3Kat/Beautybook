@@ -103,8 +103,13 @@
 }
 
 .bb-btn--danger-ghost {
-  border-color: #d92d20;
-  color: #b42318;
+  border-color: var(--bb-accent);
+  color: var(--bb-accent);
+}
+
+.bb-btn--danger-ghost:hover {
+  background: var(--bb-accent);
+  color: #ffffff;
 }
 
 .bb-form-card {
@@ -283,3 +288,4 @@ s-badge--expired {
   padding: 32px;
   text-align: center;
   color: var(--bb-muted);
+}
