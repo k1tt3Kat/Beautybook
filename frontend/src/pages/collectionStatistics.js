@@ -33,11 +33,11 @@ function parseExpirationDate(value) {
 
 // В items передаётся коллекция текущего пользователя.
 export function getCollectionStatistics(items, today = new Date()) {
-  const year = today.getFullYear()
-  const month = today.getMonth()
+  const year = today.getUTCFullYear()
+  const month = today.getUTCMonth()
 
-  // Сравниваем даты по календарным дням.
-  const todayTimestamp = Date.UTC(year, month, today.getDate())
+  // Сравниваем календарные даты по UTC.
+  const todayTimestamp = Date.UTC(year, month, today.getUTCDate())
 
   const categoryCounts = categories.map((category) => ({
     ...category,
