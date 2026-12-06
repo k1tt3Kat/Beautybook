@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { apiRequest } from '../api/client'
 import { CosmeticCollectionSection } from '../components/CosmeticCollectionSection'
 import '../styles/beautybook-cards.css'
+import { getCollectionStatistics } from './collectionStatistics'
 
 import '../styles/collection.css'
 
@@ -46,7 +47,6 @@ function CollectionPage() {
     const confirmed = window.confirm(
       'Вы уверены, что хотите удалить средство?'
     )
-в 
     if (!confirmed) return
 
     try {
@@ -74,6 +74,7 @@ function CollectionPage() {
       )
     )
   }
+  const statistics = getCollectionStatistics(items)
   return (
     <main className="collection-page">
       <section className="collection-hero">
@@ -100,7 +101,7 @@ function CollectionPage() {
         </div>
 
         <div className="collection-total">
-          <span className="total-number">0</span>
+          <span className="total-number">{statistics.total}</span>
           <span className="total-label">средств в коллекции</span>
 
           <img
@@ -119,17 +120,17 @@ function CollectionPage() {
 
       <section className="collection-summary">
         <div className="summary-item">
-          <span className="summary-number">0</span>
+          <span className="summary-number">{statistics.active}</span>
           <span>В норме</span>
         </div>
 
         <div className="summary-item">
-          <span className="summary-number">0</span>
+          <span className="summary-number">{statistics.expiringSoon}</span>
           <span>Скоро истекает срок</span>
         </div>
 
         <div className="summary-item">
-          <span className="summary-number">0</span>
+          <span className="summary-number">{statistics.expired}</span>
           <span>Просрочено</span>
         </div>
       </section>
