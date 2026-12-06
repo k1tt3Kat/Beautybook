@@ -1,3 +1,7 @@
+import { useState, useEffect } from 'react'
+import { apiRequest } from '../api/client'
+import { CosmeticCollectionSection } from '../components/CosmeticCollectionSection'
+import '../styles/beautybook-cards.css'
 
 import '../styles/collection.css'
 
@@ -8,6 +12,36 @@ import blueStar from '../assets/decorations/blue-star.png'
 import goldSparkle from '../assets/decorations/gold-sparkle.png'
 
 function CollectionPage() {
+      const [items, setItems] = useState([])
+  const [categories, setCategories] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadCollection() {
+      try {
+        const itemsData = await apiRequest('/items')
+        const categoriesData = await apiRequest('/categories')
+
+        setItems(itemsData)
+        setCategories(categoriesData)
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadCollection()
+  }, [])
+
+  async function handleCreateItem(payload) {
+    const newItem = await apiRequest('/items', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+
+    setItems(previous => [newItem, ...previous])
+  }
   return (
     <main className="collection-page">
       <section className="collection-hero">
@@ -67,6 +101,17 @@ function CollectionPage() {
           <span>Просрочено</span>
         </div>
       </section>
+            {loading && <p>Загрузка коллекции...</p>}
+
+      {error && <p role="alert">{error}</p>}
+
+      {!loading && !error && (
+        <CosmeticCollectionSection
+          items={items}
+          categories={categories}
+          onCreateItem={handleCreateItem}
+        />
+      )}
     </main>
   )
 }
