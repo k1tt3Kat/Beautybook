@@ -46,7 +46,7 @@ function CollectionPage() {
     const confirmed = window.confirm(
       'Вы уверены, что хотите удалить средство?'
     )
-
+в 
     if (!confirmed) return
 
     try {
@@ -60,6 +60,19 @@ function CollectionPage() {
     } catch (err) {
       window.alert(err.message)
     }
+  }
+
+    async function handleEditItem(id, payload) {
+    const updatedItem = await apiRequest(`/items/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    })
+
+    setItems(previous =>
+      previous.map(item =>
+        item.id === id ? updatedItem : item
+      )
+    )
   }
   return (
     <main className="collection-page">
@@ -130,6 +143,7 @@ function CollectionPage() {
           categories={categories}
           onCreateItem={handleCreateItem}
           onDeleteItem={handleDeleteItem}
+          onEditItem={handleEditItem}
         />
       )}
     </main>

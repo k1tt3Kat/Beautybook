@@ -13,6 +13,7 @@ export function CosmeticCollectionSection({
 }) {
   const [selectedCategoryId, setSelectedCategoryId] = useState('all');
   const [showForm, setShowForm] = useState(false);
+  const [editingItem, setEditingItem] = useState(null)
   const [isSaving, setIsSaving] = useState(false);
 
   const categoryMap = useMemo(() => {
@@ -46,13 +47,27 @@ export function CosmeticCollectionSection({
       return itemName.includes(q) || itemBrand.includes(q);
     });
   }, [items, selectedCategoryId, searchQuery]);
+  function handleEdit(item) {
+    setEditingItem(item);
+    setShowForm(true);
+  }
 
-  async function handleAdd(payload) {
-    if (!onCreateItem) return;
+  function handleCloseForm() {
+    setEditingItem(null);
+    setShowForm(false);
+  }
+
+  async function handleSave(payload) {
     setIsSaving(true);
+
     try {
-      await onCreateItem(payload);
-      setShowForm(false);
+      if (editingItem) {
+        await onEditItem(editingItem.id, payload);
+      } else {
+        await onCreateItem(payload);
+      }
+
+      handleCloseForm();
     } finally {
       setIsSaving(false);
     }
@@ -71,7 +86,8 @@ export function CosmeticCollectionSection({
         <button
           type="button"
           className="bb-btn bb-btn--primary"
-          onClick={() => setShowForm((prev) => !prev)}
+          onClick={() => showForm ? handleCloseForm() : setShowForm(true)}
+          disabled={isSaving}
         >
           {showForm ? 'Скрыть форму' : '+ Добавить средство'}
         </button>
@@ -79,9 +95,11 @@ export function CosmeticCollectionSection({
 
       {showForm && (
         <AddCosmeticForm
+          key={editingItem?.id ?? 'new'}
           categories={categories}
-          onSubmit={handleAdd}
-          onCancel={() => setShowForm(false)}
+          initialItem={editingItem}
+          onSubmit={handleSave}
+          onCancel={handleCloseForm}
           isSubmitting={isSaving}
         />
       )}
@@ -97,7 +115,7 @@ export function CosmeticCollectionSection({
               key={item.id}
               item={item}
               categoryName={categoryMap[item.categoryId]}
-              onEdit={onEditItem}
+              onEdit={onEditItem && handleEdit}
               onDelete={onDeleteItem}
             />
           ))}

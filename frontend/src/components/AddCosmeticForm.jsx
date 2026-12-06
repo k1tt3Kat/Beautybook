@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
-export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting = false }) {
-  const [name, setName] = useState('');
-  const [brand, setBrand] = useState('');
-  const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
-  const [expirationDate, setExpirationDate] = useState('');
+export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting = false, initialItem = null }) {
+  const [name, setName] = useState(initialItem?.name ?? '');
+  const [brand, setBrand] = useState(initialItem?.brand ?? '');
+  const [categoryId, setCategoryId] = useState(initialItem?.categoryId ?? categories[0]?.id ?? '');
+  const [expirationDate, setExpirationDate] = useState(initialItem?.expirationDate ?? '');
   const [error, setError] = useState('');
+
+  const isEditing = initialItem !== null;
 
   useEffect(() => {
     if (!categoryId && categories.length > 0) {
@@ -57,8 +59,12 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
   return (
     <form className="bb-form-card" onSubmit={handleSubmit} noValidate>
       <div className="bb-form-card__head">
-        <span className="bb-kicker">НОВАЯ ЗАПИСЬ · MVP</span>
-        <h2 className="bb-form-card__title">Добавить средство на полку</h2>
+        <span className="bb-kicker">
+          {isEditing ? 'РЕДАКТИРОВАНИЕ' : 'НОВАЯ ЗАПИСЬ · MVP'}
+        </span>
+        <h2 className="bb-form-card__title">
+          {isEditing ? 'Редактировать средство' : 'Добавить средство на полку'}
+        </h2>
       </div>
 
       {error && (
@@ -149,7 +155,7 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
           className="bb-btn bb-btn--primary"
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'Сохраняем...' : '+ Добавить средство'}
+          {isSubmitting ? 'Сохраняем...' : isEditing ? 'Сохранить изменения' : '+ Добавить средство'}
         </button>
       </div>
     </form>
