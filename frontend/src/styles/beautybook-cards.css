@@ -289,3 +289,18 @@ s-badge--expired {
   text-align: center;
   color: var(--bb-muted);
 }
+.bb-form-card {
+  background: #FAF0F5;
+  border-radius: 8px;
+}
+
+.bb-field input,
+.bb-field select {
+  background: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 5px;
+}
+
+.bb-form-card .bb-btn {
+  border-radius: 5px;
+}
