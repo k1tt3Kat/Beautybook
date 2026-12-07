@@ -1,4 +1,4 @@
-const DAY_MS = 24 * 60 * 60 * 1000
+import { getEffectiveExpirationDate, getExpiryMeta } from '../utils/expiryStatus.js'
 
 const categories = [
   { id: 1, name: 'Уход за лицом' },
@@ -16,28 +16,10 @@ const monthFormat = new Intl.DateTimeFormat('ru-RU', {
   timeZone: 'UTC',
 })
 
-function parseExpirationDate(value) {
-  if (typeof value !== 'string') {
-    return NaN
-  }
-
-  const date = new Date(`${value}T00:00:00Z`)
-  const timestamp = date.getTime()
-
-  if (Number.isNaN(timestamp) || date.toISOString().slice(0, 10) !== value) {
-    return NaN
-  }
-
-  return timestamp
-}
-
 // В items передаётся коллекция текущего пользователя.
 export function getCollectionStatistics(items, today = new Date()) {
   const year = today.getUTCFullYear()
   const month = today.getUTCMonth()
-
-  // Сравниваем календарные даты по UTC.
-  const todayTimestamp = Date.UTC(year, month, today.getUTCDate())
 
   const categoryCounts = categories.map((category) => ({
     ...category,
@@ -70,27 +52,27 @@ export function getCollectionStatistics(items, today = new Date()) {
       category.count += 1
     }
 
-    const expiration = parseExpirationDate(item.expirationDate)
+    const effectiveDate = getEffectiveExpirationDate(item)
 
-    if (Number.isNaN(expiration)) {
+    if (!effectiveDate) {
       unknownExpiration += 1
       continue
     }
 
-    const daysLeft = (expiration - todayTimestamp) / DAY_MS
+    const { code } = getExpiryMeta(item, today)
 
-    if (daysLeft < 0) {
+    if (code === 'expired') {
       expired += 1
       continue
     }
 
-    if (daysLeft <= 30) {
+    if (code === 'expiring_soon') {
       expiringSoon += 1
     } else {
       active += 1
     }
 
-    const expirationMonth = monthsByKey.get(item.expirationDate.slice(0, 7))
+    const expirationMonth = monthsByKey.get(effectiveDate.slice(0, 7))
 
     if (expirationMonth) {
       expirationMonth.count += 1
