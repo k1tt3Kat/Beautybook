@@ -24,7 +24,7 @@ BEGIN
     END IF;
 
     FOREACH test_pao IN ARRAY
-        ARRAY[6, 1, 0, -1, NULL]::INTEGER[]
+        ARRAY[6, 1, 12, 121, 2147483647, 0, -1, NULL]::INTEGER[]
     LOOP
         expected_result := CASE
             WHEN test_pao <= 0 THEN '23514'
@@ -102,7 +102,7 @@ BEGIN
     FROM category;
 
     FOREACH test_pao IN ARRAY
-        ARRAY[6, 1, 0, -1, NULL]::INTEGER[]
+        ARRAY[6, 1, 12, 121, 2147483647, 0, -1, NULL]::INTEGER[]
     LOOP
         expected_result := CASE
             WHEN test_pao <= 0 THEN '23514'
