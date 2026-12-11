@@ -78,16 +78,16 @@
   font-weight: 800;
 }
 
-.summary-item:nth-child(1) .summary-number {
-  color: #43865a;
+.summary-item .summary-number--valid {
+  color: #121212;
 }
 
-.summary-item:nth-child(2) .summary-number {
-  color: #c58a27;
+.summary-item .summary-number--soon {
+  color: #FFCCE5;
 }
 
-.summary-item:nth-child(3) .summary-number {
-  color: var(--color-primary);
+.summary-item .summary-number--expired {
+  color: #DF0075;
 }
 
 /* Decorative gems */

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 
 import {
@@ -37,153 +38,162 @@ export function CosmeticCardV2({
   }
 
   return (
-    <article
-      className={`bb-card bb-card-v2 bb-card--${expiry.code}`}
-    >
+    <article className="bb-product-card">
 
-      <div className="bb-card__top">
+      {/* Блок фотографии и управления */}
+      <div className="bb-product-visual">
 
-        <span className="bb-card__category">
-          {categoryName || 'Без категории'}
-        </span>
+        <div className="bb-product-toolbar">
 
-        <span
-          className={`bb-status-badge bb-status-badge--${expiry.code}`}
-          title={expiry.hint}
-        >
-          {expiry.label}
-        </span>
+          {/* Статус средства */}
+          <span
+            className={`bb-product-status bb-product-status--${expiry.code}`}
+            title={expiry.hint}
+          >
+            {expiry.label}
+          </span>
 
-      </div>
-
-      {/* Фотография средства */}
-
-      <div className="bb-v2-product-image">
-
-        {item.imageUrl && item.imageUrl !== failedImage ? (
-          <img
-            src={item.imageUrl}
-            alt={item.name}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setFailedImage(item.imageUrl)}
-          />
-        ) : (
-          <div className="bb-v2-image-placeholder">
-
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
+          {/* Кнопка редактирования */}
+          {onEdit && (
+            <button
+              type="button"
+              className="bb-product-edit"
+              onClick={() => onEdit(item)}
+              title="Редактировать средство"
+              aria-label={`Редактировать ${item.name}`}
             >
-              <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="2"
-              />
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m16 3 5 5" />
+                <path d="M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14z" />
+              </svg>
+            </button>
+          )}
 
-              <circle
-                cx="8.5"
-                cy="8.5"
-                r="1.5"
-              />
+        </div>
 
-              <path d="m21 15-5-5L5 21" />
-            </svg>
+        {/* Фотография средства */}
+        <div className="bb-product-photo">
 
-            <span>Нет фотографии</span>
+          {item.imageUrl && item.imageUrl !== failedImage ? (
+            <img
+              src={item.imageUrl}
+              alt={item.name}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => setFailedImage(item.imageUrl)}
+            />
+          ) : (
+            <div className="bb-v2-image-placeholder">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="2"
+                />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
 
-          </div>
-        )}
+              <span>Нет фотографии</span>
+            </div>
+          )}
 
-      </div>
+        </div>
 
-      {/* Информация о средстве */}
-
-      <div className="bb-card__body">
-
-        <p className="bb-card__brand">
-          {item.brand || 'Без бренда'}
-        </p>
-
-        <h3 className="bb-card__title">
-          {item.name}
-        </h3>
-
-        <div className="bb-v2-details">
-
-          <div className="bb-v2-detail">
-            <span>Общий срок годности</span>
-
-            <strong>
-              {formatDate(item.expirationDate)}
-            </strong>
-          </div>
-
-          <div className="bb-v2-detail">
-            <span>Дата вскрытия</span>
-
-            <strong>
-              {formatDate(item.openedAt)}
-            </strong>
-          </div>
-
-          <div className="bb-v2-detail">
-            <span>PAO</span>
-
-            <strong>
-              {item.paoMonths != null
-                ? `${item.paoMonths} мес.`
-                : 'Не указано'}
-            </strong>
-          </div>
-
+        {/* Кнопка удаления */}
+        <div className="bb-product-controls">
+          {onDelete && (
+            <button
+              type="button"
+              className="bb-product-delete"
+              onClick={() => onDelete(item.id)}
+              title="Удалить средство"
+              aria-label={`Удалить ${item.name}`}
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 6h18" />
+                <path d="M9 6V3h6v3" />
+                <path d="m5 6 1 15h12l1-15" />
+                <path d="M10 10v7M14 10v7" />
+              </svg>
+            </button>
+          )}
         </div>
 
       </div>
 
-      {/* Фактический срок использования */}
+      {/* Информация о средстве */}
+      <div className="bb-product-info">
 
-      <div className="bb-card__footer">
+        <p className="bb-product-category">
+          {categoryName || 'Без категории'}
+        </p>
 
-        <div className="bb-card__expiry">
+        <h3 className="bb-product-name">
+          {item.brand && (
+            <span className="bb-product-brand">
+              {item.brand}{' '}
+            </span>
+          )}
+          {item.name}
+        </h3>
 
-          <span className="bb-card__expiry-label">
-            Фактический срок использования
-          </span>
+        <div className="bb-product-expiry">
 
-          <strong className="bb-card__expiry-date">
+          <span>Использовать до</span>
+
+          <strong>
             {formatDate(effectiveExpirationDate)}
           </strong>
 
         </div>
 
-        <div className="bb-card__actions">
+        <div className="bb-product-details">
 
-          {onEdit && (
-            <button
-              type="button"
-              className="bb-btn bb-btn--ghost"
-              onClick={() => onEdit(item)}
-            >
-              Изменить
-            </button>
-          )}
+          <p>
+            Общий срок годности: {formatDate(item.expirationDate)}
+          </p>
 
-          {onDelete && (
-            <button
-              type="button"
-              className="bb-btn bb-btn--danger-ghost"
-              onClick={() => onDelete(item.id)}
-            >
-              Удалить
-            </button>
-          )}
+          <p>
+            Дата вскрытия: {formatDate(item.openedAt)}
+          </p>
+
+          <p>
+            После вскрытия:{' '}
+            {item.paoMonths != null
+              ? `${item.paoMonths} мес.`
+              : 'Не указано'}
+          </p>
 
         </div>
 
