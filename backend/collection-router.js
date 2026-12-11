@@ -1,4 +1,8 @@
 const express = require('express');
+const {
+  getEffectiveExpirationDate,
+  getExpiryMeta,
+} = require('../frontend/src/utils/expiryStatus.js');
 
 // Проверка номера категории или средства
 function positiveId(value) {
@@ -7,32 +11,63 @@ function positiveId(value) {
   return id <= 2147483647 ? id : undefined;
 }
 
+// Проверка даты из формы
+function parseCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return null;
+  }
+
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1 ||
+      date.toISOString().slice(0, 10) !== value) {
+    return null;
+  }
+
+  return date;
+}
+
 // Проверка полей, которые пришли из формы
 function readItem(body) {
-  const { name, brand, categoryId, expirationDate } = body ?? {};
+  const { name, brand, categoryId, expirationDate, openedAt, paoMonths } = body ?? {};
+
   if (typeof name !== 'string' || !name.trim() || name.trim().length > 255) return;
   if (brand != null && (typeof brand !== 'string' || brand.trim().length > 100)) return;
   if (!Number.isInteger(categoryId) || !positiveId(categoryId)) return;
-  if (typeof expirationDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(expirationDate)) return;
 
-  const date = new Date(expirationDate);
-  if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1 ||
-      date.toISOString().slice(0, 10) !== expirationDate) return;
+  const date = parseCalendarDate(expirationDate);
+  if (!date) return;
 
-  return { name: name.trim(), brand: brand?.trim() || null, categoryId, expirationDate: date };
+  const openedDate = openedAt == null ? null : parseCalendarDate(openedAt);
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  if (openedAt != null && (!openedDate || openedAt > todayUtc)) return;
+
+  if (paoMonths != null && (!Number.isInteger(paoMonths) || !positiveId(paoMonths))) return;
+
+  return {
+    name: name.trim(),
+    brand: brand?.trim() || null,
+    categoryId,
+    expirationDate: date,
+    openedAt: openedDate,
+    paoMonths: paoMonths ?? null,
+  };
 }
 
-// Подсчёт срока годности перед отправкой ответа
+// Фактический срок и статус перед отправкой ответа
 function itemResponse(item) {
-  const { userId, expirationDate, ...fields } = item;
-  const now = new Date();
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-  const daysLeft = (expirationDate.getTime() - today) / 86400000;
-  let expiryStatus = 'valid';
-  if (daysLeft < 0) expiryStatus = 'expired';
-  else if (daysLeft <= 30) expiryStatus = 'expiring_soon';
+  const { userId, expirationDate, openedAt, ...fields } = item;
 
-  return { ...fields, expirationDate: expirationDate.toISOString().slice(0, 10), expiryStatus };
+  const response = {
+    ...fields,
+    expirationDate: expirationDate.toISOString().slice(0, 10),
+    openedAt: openedAt ? openedAt.toISOString().slice(0, 10) : null,
+  };
+
+  return {
+    ...response,
+    effectiveExpirationDate: getEffectiveExpirationDate(response),
+    expiryStatus: getExpiryMeta(response).code,
+  };
 }
 
 module.exports = function collectionRouter(prisma, requireSession) {

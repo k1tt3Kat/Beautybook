@@ -33,6 +33,9 @@ model CosmeticItem {
   brand          String?  @db.VarChar(100)
   expirationDate DateTime @map("expiration_date") @db.Date
 
+  openedAt  DateTime? @map("opened_at") @db.Date
+  paoMonths Int?      @map("pao_months")
+
   user     User     @relation(fields: [userId], references: [id])
   category Category @relation(fields: [categoryId], references: [id])
 
