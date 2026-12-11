@@ -177,7 +177,7 @@ export function CosmeticCollectionSectionV2({
 
       ) : (
 
-        <div className="bb-cards-grid">
+        <div className="bb-cards-grid bb-products-grid">
 
           {filteredItems.map(item => (
             <CosmeticCardV2

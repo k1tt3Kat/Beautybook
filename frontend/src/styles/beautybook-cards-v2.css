@@ -1,65 +1,17 @@
-.bb-v2-product-image {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  background: #fff2f8;
-}
 
-.bb-v2-product-image img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
-
-
+/* Заглушка при отсутствии фотографии */
 
 .bb-v2-image-placeholder {
   width: 100%;
   height: 100%;
-
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 10px;
-
   color: #DF0075;
   font-size: 13px;
 }
-
-
-
-.bb-v2-details {
-  display: flex;
-  flex-direction: column;
-
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.bb-v2-detail {
-  display: flex;
-
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-
-  font-size: 13px;
-}
-
-.bb-v2-detail span {
-  color: var(--bb-muted, #777);
-}
-
-.bb-v2-detail strong {
-  text-align: right;
-  font-weight: 600;
-}
-
 
 /* Поле фотографии в форме */
 
@@ -67,13 +19,10 @@
   grid-column: 1 / -1;
 }
 
-
 .bb-v2-image-preview {
   display: flex;
   flex-direction: column;
-
   align-items: flex-start;
-
   gap: 12px;
   margin-top: 12px;
 }
@@ -81,41 +30,268 @@
 .bb-v2-image-preview img {
   width: 180px;
   height: 180px;
-
   object-fit: contain;
-
   background: #fff2f8;
   border: 1px solid #FFCCE5;
 }
 
-
 .bb-form-v2 .bb-field small {
   font-size: 12px;
   font-weight: 400;
-
   color: var(--bb-muted, #777);
 }
 
 
-
-.bb-card-v2 .bb-card__expiry-date {
-  color: #DF0075;
-  font-weight: 700;
+.bb-product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
+/* Серый блок фотографии */
+
+.bb-product-visual {
+  background: #F1F1F1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Верхняя панель карточки */
+
+.bb-product-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 32px;
+}
+
+/* Статусы годности */
+
+.bb-product-status {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.bb-product-status--valid {
+  background: #121212;
+  color: #FFFFFF;
+}
+
+.bb-product-status--expiring_soon {
+  background: #FFCCE5;
+  color: #121212;
+}
+
+.bb-product-status--expired {
+  background: #DF0075;
+  color: #FFFFFF;
+}
+
+/* Фотография средства */
+
+.bb-product-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.bb-product-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Кнопка редактирования */
+
+.bb-product-edit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #555555;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.bb-product-edit:hover {
+  color: #DF0075;
+}
+
+/* Нижняя панель карточки */
+
+.bb-product-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 42px;
+}
+
+/* Круглая кнопка удаления */
+
+.bb-product-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: #DF0075;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bb-product-delete:hover {
+  background: #B80061;
+}
+
+.bb-product-edit:focus-visible,
+.bb-product-delete:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 3px;
+}
+
+/* Информация под фотографией */
+
+.bb-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.bb-product-category {
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bb-product-name {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #121212;
+}
+
+.bb-product-brand {
+  text-transform: uppercase;
+}
+
+/* Фактический срок использования */
+
+.bb-product-expiry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bb-product-expiry span {
+  font-size: 14px;
+  color: #777777;
+}
+
+.bb-product-expiry strong {
+  font-size: 19px;
+  font-weight: 600;
+  color: #121212;
+}
+
+/* Дополнительные сведения о средстве */
+
+.bb-product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bb-product-details p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #777777;
+}
+
+/* Расположение карточек в коллекции */
+
+.bb-cards-grid.bb-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: start;
+}
+
+/* Адаптивное оформление */
+
+@media (min-width: 1440px) {
+  .bb-cards-grid.bb-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .bb-cards-grid.bb-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+}
 
 @media (max-width: 480px) {
-
-  .bb-v2-product-image {
-    height: 160px;
-  }
-
-  .bb-v2-detail {
-    font-size: 12px;
-  }
-
   .bb-v2-image-preview img {
     max-width: 100%;
   }
 
+  .bb-product-visual {
+    padding: 6px;
+  }
+
+  .bb-product-status {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .bb-product-name {
+    font-size: 17px;
+  }
+
+  .bb-product-delete {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bb-product-expiry strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bb-cards-grid.bb-products-grid {
+    grid-template-columns: 1fr;
+  }
 }
