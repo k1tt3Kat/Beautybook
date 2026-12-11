@@ -35,6 +35,7 @@ model CosmeticItem {
 
   openedAt  DateTime? @map("opened_at") @db.Date
   paoMonths Int?      @map("pao_months")
+  imageUrl  String?   @map("image_url") @db.Text
 
   user     User     @relation(fields: [userId], references: [id])
   category Category @relation(fields: [categoryId], references: [id])

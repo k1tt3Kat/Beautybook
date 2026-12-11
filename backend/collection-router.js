@@ -28,7 +28,15 @@ function parseCalendarDate(value) {
 
 // Проверка полей, которые пришли из формы
 function readItem(body) {
-  const { name, brand, categoryId, expirationDate, openedAt, paoMonths } = body ?? {};
+  const {
+    name,
+    brand,
+    categoryId,
+    expirationDate,
+    openedAt,
+    paoMonths,
+    imageUrl,
+  } = body ?? {};
 
   if (typeof name !== 'string' || !name.trim() || name.trim().length > 255) return;
   if (brand != null && (typeof brand !== 'string' || brand.trim().length > 100)) return;
@@ -43,7 +51,7 @@ function readItem(body) {
 
   if (paoMonths != null && (!Number.isInteger(paoMonths) || !positiveId(paoMonths))) return;
 
-  return {
+  const data = {
     name: name.trim(),
     brand: brand?.trim() || null,
     categoryId,
@@ -51,6 +59,26 @@ function readItem(body) {
     openedAt: openedDate,
     paoMonths: paoMonths ?? null,
   };
+
+  // Проверка и сохранение ссылки на фотографию
+  if (imageUrl !== undefined) {
+    if (imageUrl !== null && typeof imageUrl !== 'string') return;
+
+    const photo = imageUrl?.trim() || null;
+
+    if (photo !== null) {
+      try {
+        const url = new URL(photo);
+        if (url.protocol !== 'https:') return;
+      } catch {
+        return;
+      }
+    }
+
+    data.imageUrl = photo;
+  }
+
+  return data;
 }
 
 // Фактический срок и статус перед отправкой ответа
