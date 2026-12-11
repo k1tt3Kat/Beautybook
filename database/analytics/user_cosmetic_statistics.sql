@@ -4,16 +4,16 @@ WITH counts AS (
         u.user_id,
         COUNT(i.item_id) AS total,
         COUNT(i.item_id) FILTER (
-            WHERE i.expiration_date > (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date + 30
+            WHERE i.effective_expiration_date > (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date + 30
         ) AS active,
         COUNT(i.item_id) FILTER (
-            WHERE i.expiration_date BETWEEN (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date AND (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date + 30
+            WHERE i.effective_expiration_date BETWEEN (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date AND (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date + 30
         ) AS expiring_soon,
         COUNT(i.item_id) FILTER (
-            WHERE i.expiration_date < (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date
+            WHERE i.effective_expiration_date < (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date
         ) AS expired
     FROM public.app_user AS u
-    LEFT JOIN public.cosmetic_item AS i ON i.user_id = u.user_id
+    LEFT JOIN public.cosmetic_expiration AS i ON i.user_id = u.user_id
     GROUP BY u.user_id
 )
 SELECT

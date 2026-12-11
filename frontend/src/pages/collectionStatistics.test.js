@@ -51,3 +51,21 @@ test('Средства группируются по категориям и м�
   assert.equal(stats.monthCounts.find(({ key }) => key === '2026-12').count, 1)
   assert.equal(stats.monthCounts.find(({ key }) => key === '2027-01').count, 2)
 })
+
+test('Срок после вскрытия меняет статус, месяц и долю просроченных', () => {
+  const items = [
+    { categoryId: 1, expirationDate: '2027-05-01', openedAt: '2026-10-30', paoMonths: 1 },
+    { categoryId: 1, expirationDate: '2027-05-01', openedAt: '2026-11-30', paoMonths: 1 },
+    { categoryId: 8, expirationDate: '2027-05-01', openedAt: null, paoMonths: 1 },
+    { categoryId: 8, expirationDate: '2026-12-15', openedAt: '2026-11-30', paoMonths: 2 },
+  ]
+  const stats = getCollectionStatistics(items, today)
+
+  assert.equal(stats.total, 4)
+  assert.equal(stats.expired, 1)
+  assert.equal(stats.expiringSoon, 2)
+  assert.equal(stats.active, 1)
+  assert.equal(stats.expiredPercent, 25)
+  assert.equal(stats.monthCounts.find(({ key }) => key === '2026-12').count, 2)
+  assert.equal(stats.monthCounts.find(({ key }) => key === '2027-05').count, 1)
+})
