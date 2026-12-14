@@ -1,6 +1,15 @@
 import { getCollectionStatistics } from './collectionStatistics.js'
 import { useState, useEffect } from 'react'
 import { apiRequest } from '../api/client'
+
+import statisticCover from '../assets/photos/statistic-cover.jpeg'
+
+import pinkStar from '../assets/decorations/pink-star.png'
+import silverStar from '../assets/decorations/silver-star.png'
+import goldSparkle from '../assets/decorations/gold-sparkle.png'
+import greenSparkle from '../assets/decorations/green-sparkle.png'
+import pinkHeart from '../assets/decorations/pink-heart.png'
+
 import './StatisticsPage.css'
 
 const categoryIcons = {
@@ -38,8 +47,6 @@ export default function StatisticsPage() {
     loadItems()
   }, [])
 
-  if (loading) return <p>Загрузка статистики...</p>
-  if (error) return <p role="alert">{error}</p>
   const {
     total,
     active,
@@ -51,93 +58,305 @@ export default function StatisticsPage() {
     monthCounts,
   } = getCollectionStatistics(items)
 
-  const activePercent = total === 0 ? 0 : Math.round((active / total) * 100)
-  const maxCategoryCount = Math.max(1, ...categoryCounts.map(({ count }) => count))
-  const maxMonthCount = Math.max(1, ...monthCounts.map(({ count }) => count))
+  const activePercent =
+    total === 0 ? 0 : Math.round((active / total) * 100)
+
+  const maxCategoryCount = Math.max(
+    1,
+    ...categoryCounts.map(({ count }) => count)
+  )
+
+  const maxMonthCount = Math.max(
+    1,
+    ...monthCounts.map(({ count }) => count)
+  )
 
   return (
     <main className="statistics-page">
+
+      {/* Заголовок страницы */}
+
       <header className="statistics-header">
-        <p>Обзор коллекции</p>
-        <h1>Стати<span>стика</span></h1>
+        <p className="statistics-eyebrow">
+          Обзор коллекции
+        </p>
+
+        <div className="statistics-heading">
+          <h1>
+            Стати<span>стика</span>
+          </h1>
+
+          <img
+            src={pinkStar}
+            className="statistics-gem statistics-gem--pink-star"
+            alt=""
+          />
+
+          <img
+            src={silverStar}
+            className="statistics-gem statistics-gem--silver-star"
+            alt=""
+          />
+
+          <img
+            src={goldSparkle}
+            className="statistics-gem statistics-gem--gold"
+            alt=""
+          />
+        </div>
       </header>
 
-      {total === 0 && (
-        <p className="statistics-empty">В коллекции пока нет средств.</p>
+      {loading && (
+        <p className="statistics-message" role="status">
+          Загрузка статистики...
+        </p>
       )}
 
-      <dl className="statistics-totals">
-        <div>
-          <dt>Всего средств</dt>
-          <dd>{total}</dd>
-        </div>
-        <div>
-          <dt>Просрочено</dt>
-          <dd>{expired}</dd>
-        </div>
-        <div>
-          <dt>Истекают за 30 дней</dt>
-          <dd>{expiringSoon}</dd>
-        </div>
-      </dl>
+      {error && (
+        <p className="statistics-message" role="alert">
+          {error}
+        </p>
+      )}
 
-      <section className="statistics-status">
-        <h2>Состояние полки</h2>
-        <p>{activePercent}% в порядке</p>
+      {!loading && !error && (
+        <>
+          {total === 0 && (
+            <p className="statistics-empty">
+              В коллекции пока нет средств.
+            </p>
+          )}
 
-        <div className="statistics-bar" aria-hidden="true">
-          <span className="statistics-bar-active" style={{ flexGrow: active }} />
-          <span className="statistics-bar-soon" style={{ flexGrow: expiringSoon }} />
-          <span className="statistics-bar-expired" style={{ flexGrow: expired }} />
-          <span style={{ flexGrow: unknownExpiration }} />
-        </div>
+          {/* Фотография и основные показатели */}
 
-        <ul className="statistics-legend">
-          <li>Действуют: {active}</li>
-          <li>Скоро истекают: {expiringSoon}</li>
-          <li>Просрочены: {expired}</li>
-          {unknownExpiration > 0 && <li>Срок неизвестен: {unknownExpiration}</li>}
-        </ul>
+          <section className="statistics-hero" aria-label="Обзор коллекции">
 
-        <p>Доля просроченных средств: {percentFormat.format(expiredPercent)}%</p>
-      </section>
+            <div className="statistics-cover">
+              <img
+                src={statisticCover}
+                className="statistics-cover-photo"
+                alt=""
+              />
 
-      <div className="statistics-details">
-        <section>
-          <h2>По категориям</h2>
-          <ul className="statistics-categories">
-            {categoryCounts.map(({ id, name, count }) => (
-              <li key={id}>
-                <span className="statistics-category-label">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${categoryIcons[id]}`}
-                    alt=""
-                    width="52"
-                    height="52"
-                  />
-                  {name}
-                </span>
-                <meter min={0} max={maxCategoryCount} value={count} aria-label={name} />
-                <strong>{count}</strong>
+              <img
+                src={greenSparkle}
+                className="statistics-gem statistics-gem--green"
+                alt=""
+              />
+
+              <img
+                src={pinkHeart}
+                className="statistics-gem statistics-gem--heart"
+                alt=""
+              />
+            </div>
+
+            <dl className="statistics-totals">
+
+              <div className="statistics-total-row">
+                <dt>
+                  Всего средств
+                  <span>В вашей коллекции</span>
+                </dt>
+
+                <dd className="statistics-number--total">
+                  {total}
+                </dd>
+              </div>
+
+              <div className="statistics-total-row">
+                <dt>
+                  Просрочено
+                  <span>Пора заменить</span>
+                </dt>
+
+                <dd className="statistics-number--expired">
+                  {expired}
+                </dd>
+              </div>
+
+              <div className="statistics-total-row">
+                <dt>
+                  Истекают за 30 дней
+                  <span>Использовать в первую очередь</span>
+                </dt>
+
+                <dd className="statistics-number--soon">
+                  {expiringSoon}
+                </dd>
+              </div>
+
+            </dl>
+          </section>
+
+          {/* Состояние полки */}
+
+          <section className="statistics-status">
+
+            <div className="statistics-section-heading">
+              <h2>Состояние полки</h2>
+
+              <p className="statistics-active-percent">
+                <strong>{activePercent}%</strong> в порядке
+              </p>
+            </div>
+
+            <div className="statistics-bar" aria-hidden="true">
+              <span
+                className="statistics-bar-active"
+                style={{ flexGrow: active }}
+              />
+
+              <span
+                className="statistics-bar-soon"
+                style={{ flexGrow: expiringSoon }}
+              />
+
+              <span
+                className="statistics-bar-expired"
+                style={{ flexGrow: expired }}
+              />
+
+              <span
+                className="statistics-bar-unknown"
+                style={{ flexGrow: unknownExpiration }}
+              />
+            </div>
+
+            <ul className="statistics-legend">
+              <li>
+                <span className="statistics-legend-dot statistics-legend-dot--active" />
+                Действуют: <strong>{active}</strong>
               </li>
-            ))}
-          </ul>
-        </section>
 
-        <section>
-          <h2>Ближайший год</h2>
-          <p>Сколько средств истекает каждый месяц</p>
-          <ul className="statistics-months">
-            {monthCounts.map(({ key, label, count }) => (
-              <li key={key}>
-                <span>{label}</span>
-                <meter min={0} max={maxMonthCount} value={count} aria-label={label} />
-                <strong>{count}</strong>
+              <li>
+                <span className="statistics-legend-dot statistics-legend-dot--soon" />
+                Скоро истекают: <strong>{expiringSoon}</strong>
               </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+
+              <li>
+                <span className="statistics-legend-dot statistics-legend-dot--expired" />
+                Просрочены: <strong>{expired}</strong>
+              </li>
+
+              {unknownExpiration > 0 && (
+                <li>
+                  <span className="statistics-legend-dot statistics-legend-dot--unknown" />
+                  Срок неизвестен: <strong>{unknownExpiration}</strong>
+                </li>
+              )}
+            </ul>
+
+            <p className="statistics-expired-percent">
+              Доля просроченных средств:
+              {' '}
+              <strong>
+                {percentFormat.format(expiredPercent)}%
+              </strong>
+            </p>
+
+          </section>
+
+          <div className="statistics-details">
+
+            {/* Распределение по категориям */}
+
+            <section className="statistics-category-section">
+
+              <div className="statistics-section-heading">
+                <h2>По категориям</h2>
+              </div>
+
+              <ul className="statistics-categories">
+                {categoryCounts.map(({ id, name, count }) => (
+                  <li key={id}>
+
+                    <div className="statistics-category-image">
+                      {categoryIcons[id] && (
+                        <img
+                          src={`${import.meta.env.BASE_URL}${categoryIcons[id]}`}
+                          alt=""
+                        />
+                      )}
+                    </div>
+
+                    <div className="statistics-category-info">
+                      <span className="statistics-category-name">
+                        {name}
+                      </span>
+
+                      <div
+                        className="statistics-category-track"
+                        aria-hidden="true"
+                      >
+                        <span
+                          className="statistics-category-fill"
+                          style={{
+                            width: `${(count / maxCategoryCount) * 100}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <strong className="statistics-category-count">
+                      {count}
+                    </strong>
+
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Прогноз на ближайшие 12 месяцев */}
+
+            <section className="statistics-forecast">
+
+              <div className="statistics-section-heading">
+                <h2>Ближайший год</h2>
+              </div>
+
+              <p className="statistics-forecast-description">
+                Сколько средств истекает каждый месяц
+              </p>
+
+              <ul className="statistics-months">
+                {monthCounts.map(({ key, label, count }, index) => (
+                  <li
+                    key={key}
+                    className={
+                      index === 0
+                        ? 'statistics-month statistics-month--current'
+                        : 'statistics-month'
+                    }
+                  >
+                    <div className="statistics-month-column">
+
+                      <div
+                        className="statistics-month-value"
+                        style={{
+                          height: `${(count / maxMonthCount) * 100}%`,
+                        }}
+                      >
+                        <strong>{count}</strong>
+
+                        <span
+                          className="statistics-month-fill"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                    </div>
+
+                    <span className="statistics-month-label">
+                      {label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+            </section>
+          </div>
+        </>
+      )}
     </main>
   )
 }
