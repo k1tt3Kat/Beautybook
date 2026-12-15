@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import '../styles/beautybook-cards-v2.css';
 
 export function AddCosmeticFormV2({
@@ -43,11 +43,7 @@ export function AddCosmeticFormV2({
 
   const today = new Date().toISOString().slice(0, 10);
 
-  useEffect(() => {
-    if (!categoryId && categories.length > 0) {
-      setCategoryId(categories[0].id);
-    }
-  }, [categories, categoryId]);
+  const effectiveCategoryId = categoryId || categories[0]?.id || '';
 
   // Проверка корректности календарной даты
   function isValidDate(value) {
@@ -69,7 +65,7 @@ export function AddCosmeticFormV2({
 
     const trimmedName = name.trim();
     const trimmedBrand = brand.trim();
-    const numericCategoryId = Number(categoryId);
+    const numericCategoryId = Number(effectiveCategoryId);
 
     if (!trimmedName || trimmedName.length > 255) {
       setError('Укажите название средства.');
@@ -221,7 +217,7 @@ export function AddCosmeticFormV2({
 
           <select
             name="categoryId"
-            value={categoryId}
+            value={effectiveCategoryId}
             onChange={e => setCategoryId(Number(e.target.value))}
             required
           >
