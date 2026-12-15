@@ -1,6 +1,6 @@
 .statistics-page {
   --statistics-pink: var(--color-primary);
-  --statistics-light-pink: var(--color-secondary);
+  --statistics-light-pink: #FFCCE5;
   --statistics-ink: var(--color-text);
   --statistics-gray: var(--color-text-secondary);
   --statistics-line: #dedede;
@@ -46,7 +46,7 @@
 }
 
 .statistics-heading h1 span {
-  color: var(--statistics-pink);
+  color: inherit;
 }
 
 .statistics-gem {
@@ -200,9 +200,12 @@
   font-size: clamp(100px, 14vw, 240px);
 }
 
-.statistics-number--expired,
+.statistics-number--expired {
+  color: #DF0075;
+}
+
 .statistics-number--soon {
-  color: var(--statistics-pink);
+  color: var(--statistics-light-pink);
 }
 
 .statistics-section-heading {
