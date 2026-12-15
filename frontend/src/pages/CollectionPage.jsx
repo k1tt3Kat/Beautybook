@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { apiRequest } from '../api/client'
-import { CosmeticCollectionSection } from '../components/CosmeticCollectionSection'
+import { CosmeticCollectionSectionV2 } from '../components/CosmeticCollectionSectionV2'
 import '../styles/beautybook-cards.css'
 import { getCollectionStatistics } from './collectionStatistics'
 
@@ -119,27 +119,33 @@ function CollectionPage() {
       </section>
 
       <section className="collection-summary">
-        <div className="summary-item">
-          <span className="summary-number">{statistics.active}</span>
-          <span>В норме</span>
-        </div>
+  <div className="summary-item">
+    <span className="summary-number summary-number--valid">
+      {statistics.active}
+    </span>
+    <span>В норме</span>
+  </div>
 
-        <div className="summary-item">
-          <span className="summary-number">{statistics.expiringSoon}</span>
-          <span>Скоро истекает срок</span>
-        </div>
+  <div className="summary-item">
+    <span className="summary-number summary-number--soon">
+      {statistics.expiringSoon}
+    </span>
+    <span>Скоро истекает срок</span>
+  </div>
 
-        <div className="summary-item">
-          <span className="summary-number">{statistics.expired}</span>
-          <span>Просрочено</span>
-        </div>
-      </section>
+  <div className="summary-item">
+    <span className="summary-number summary-number--expired">
+      {statistics.expired}
+    </span>
+    <span>Просрочено</span>
+  </div>
+</section>
             {loading && <p>Загрузка коллекции...</p>}
 
       {error && <p role="alert">{error}</p>}
 
       {!loading && !error && (
-        <CosmeticCollectionSection
+        <CosmeticCollectionSectionV2
           items={items}
           categories={categories}
           onCreateItem={handleCreateItem}

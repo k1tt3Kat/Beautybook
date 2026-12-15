@@ -5,7 +5,6 @@ import { apiRequest } from '../api/client'
 import { getCollectionStatistics } from './collectionStatistics'
 
 import profileCover from '../assets/photos/login-cover.png'
-import collectionCover from '../assets/decorations/collection-cover.png'
 
 import silverStar from '../assets/decorations/silver-star.png'
 import blueStar from '../assets/decorations/blue-star.png'
@@ -93,25 +92,17 @@ function ProfilePage() {
                     BeautyBook · Member
                 </span>
 
-                <div className="profile-small-photo">
-                    <img
-                        src={collectionCover}
-                        alt="Косметика"
-                        className="profile-small-cover"
-                    />
+                <img
+                    src={blueStar}
+                    className="profile-gem profile-gem-blue"
+                    alt=""
+                />
 
-                    <img
-                        src={blueStar}
-                        className="profile-gem profile-gem-blue"
-                        alt=""
-                    />
-
-                    <img
-                        src={pinkRound}
-                        className="profile-gem profile-gem-round"
-                        alt=""
-                    />
-                </div>
+                <img
+                    src={pinkRound}
+                    className="profile-gem profile-gem-round"
+                    alt=""
+                />
 
                 <img
                     src={silverStar}
