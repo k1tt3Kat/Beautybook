@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting = false, initialItem = null }) {
   const [name, setName] = useState(initialItem?.name ?? '');
@@ -9,17 +9,13 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
 
   const isEditing = initialItem !== null;
 
-  useEffect(() => {
-    if (!categoryId && categories.length > 0) {
-      setCategoryId(categories[0].id);
-    }
-  }, [categories, categoryId]);
+  const effectiveCategoryId = categoryId || categories[0]?.id || '';
 
   async function handleSubmit(e) {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedBrand = brand.trim();
-    const numericCategoryId = Number(categoryId);
+    const numericCategoryId = Number(effectiveCategoryId);
 
     if (!trimmedName || trimmedName.length > 255) {
       setError('Укажите название средства (от 1 до 255 символов).');
@@ -109,7 +105,7 @@ export function AddCosmeticForm({ categories, onSubmit, onCancel, isSubmitting =
           <span className="bb-field__label">Категория *</span>
           <select
             name="categoryId"
-            value={categoryId}
+            value={effectiveCategoryId}
             onChange={(e) => {
               setCategoryId(Number(e.target.value));
               if (error) setError('');

@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { DEFAULT_CATEGORIES } from '../data/defaultCategories';
 import { CategoryFilter } from './CategoryFilter';
