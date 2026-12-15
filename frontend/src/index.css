@@ -1,7 +1,7 @@
 
 :root {
   font-family: 'Manrope', sans-serif;
-  color: #111111;
+  color: #121212;
   background: #ffffff;
 
   font-synthesis: none;
@@ -11,8 +11,8 @@
 
   --color-primary: #df0075;
   --color-secondary: #ffcce5;
-  --color-surface: #f3f3f3;
-  --color-text: #111111;
+  --color-surface: #F1F1F1;
+  --color-text: #121212;
   --color-text-secondary: #818181;
 }
 

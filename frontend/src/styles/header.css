@@ -107,7 +107,8 @@
     order: 3;
     width: 100%;
     justify-content: center;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 0 clamp(10px, 4vw, 20px);
   }
 
   .nav-link {
