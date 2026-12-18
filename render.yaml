@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: beautybook
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: 'off'
+    healthCheckPath: /health
+    buildCommand: >-
+      npm --prefix backend ci --include=dev &&
+      (cd backend && npx --no-install prisma generate) &&
+      npm --prefix frontend ci --include=dev &&
+      npm --prefix frontend run build
+    startCommand: node backend/index.js
+    envVars:
+      - key: NODE_VERSION
+        value: '26'
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
