@@ -4,6 +4,7 @@ const { PrismaClient } = require('@prisma/client');
 const { PrismaPg } = require('@prisma/adapter-pg');
 const { createHash, randomBytes, scrypt, timingSafeEqual} = require('node:crypto');
 const { promisify } = require('node:util');
+const path = require('node:path');
 
 const scryptAsync = promisify(scrypt);
 
@@ -127,7 +128,6 @@ app.post('/api/auth/logout', async (req, res) => {
     return res.status(500).json({ message: 'Не удалось выйти из аккаунта.' });
   }
 });
-
 // Регистрация
 app.post('/api/auth/register', async (req, res) => {
   const { username, email, password } = req.body ?? {};
@@ -183,6 +183,17 @@ app.post('/api/auth/register', async (req, res) => {
 // Подключение запросов для коллекции и категорий
 app.use('/api', require('./collection-router')(prisma, requireSession));
 
+if (process.env.NODE_ENV === 'production') {
+  const frontendDist = path.resolve(__dirname, '../frontend/dist');
+  app.use(express.static(frontendDist));
+  app.get('/{*path}', (req, res, next) => {
+    if (/^\/(api|assets)(\/|$)/i.test(req.path) || path.extname(req.path) || !req.accepts('html')) {
+      return next();
+    }
+    return res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
+
 // Ошибка, если такого адреса нет
 app.use((req, res) => res.status(404).json({ message: 'Маршрут не найден.' }));
 
@@ -210,3 +221,4 @@ app.use((error, req, res, next) => {
 app.listen(port, () => {
   console.log('Server running on port ' + port);
 });
+
