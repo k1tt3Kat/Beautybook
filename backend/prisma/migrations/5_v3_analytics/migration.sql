@@ -126,3 +126,6 @@ AS $$
            CASE WHEN f.remaining_days IS NOT NULL
                 THEN DENSE_RANK() OVER (ORDER BY f.remaining_days NULLS LAST)
            END
+    FROM forecast AS f
+    ORDER BY f.remaining_days NULLS LAST, f.item_id, f.volume_unit NULLS LAST;
+$$;
