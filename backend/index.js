@@ -183,6 +183,7 @@ app.post('/api/auth/register', async (req, res) => {
 // Подключение запросов для коллекции и категорий
 app.use('/api', require('./collection-router')(prisma, requireSession));
 app.use('/api', require('./routine-router')(prisma, requireSession));
+app.use('/api', require('./analytics-router')(prisma, requireSession));
 
 if (process.env.NODE_ENV === 'production') {
   const frontendDist = path.resolve(__dirname, '../frontend/dist');
