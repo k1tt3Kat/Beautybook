@@ -5,10 +5,12 @@ on:
     branches:
       - main
       - feat/v2-integration
+      - feat/v3-integration
   pull_request:
     branches:
       - main
       - feat/v2-integration
+      - feat/v3-integration
 
 permissions:
   contents: read
@@ -84,7 +86,7 @@ jobs:
       - name: Generate Prisma client
         working-directory: backend
         run: npx prisma generate
-        
+
       - name: Apply migrations
         working-directory: backend
         run: npx prisma migrate deploy
@@ -94,6 +96,15 @@ jobs:
           docker exec -i ${{ job.services.postgres.id }} \
             psql -v ON_ERROR_STOP=1 -U beautybook -d beautybook \
             < database/seeds/01_categories.sql
+
+      - name: Check R3 analytics
+        run: |
+          cat database/analytics/routine_usage_mart.sql database/analytics/routine_metrics.sql \
+            | diff -u backend/prisma/migrations/5_v3_analytics/migration.sql -
+          cat database/analytics/user_cosmetic_statistics.sql \
+            database/seeds/v3_demo_data.sql database/tests/v3_analytics_checks.sql \
+            | docker exec -i ${{ job.services.postgres.id }} \
+              psql -v ON_ERROR_STOP=1 -U beautybook -d beautybook
 
       - name: Run API tests
         working-directory: backend
