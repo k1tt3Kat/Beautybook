@@ -1,0 +1,227 @@
+.routine-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) 4%;
+  color: var(--color-text);
+}
+
+.routine-page h1 {
+  font-size: clamp(32px, 7vw, 80px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 32px;
+}
+
+.routine-page h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 24px 0 40px;
+}
+
+.routine-panel, .routine-history-entry {
+  border: 1.5px solid var(--color-text);
+  background: #fff;
+  padding: clamp(16px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.routine-panel-heading, .routine-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.routine-count {
+  background: var(--color-secondary);
+  padding: 8px 14px;
+  font-weight: 800;
+}
+
+.routine-form, .routine-product {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.routine-steps, .routine-history-entry ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.routine-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  background: var(--color-surface);
+  padding: 14px;
+  align-items: start;
+}
+
+.routine-position {
+  display: grid;
+  place-items: center;
+  background: var(--color-secondary);
+  width: 30px;
+  height: 30px;
+  font-weight: 800;
+}
+
+.routine-product {
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.routine-product > span, .routine-history-entry time {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.routine-page label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.routine-page input, .routine-page select {
+  font: inherit;
+  background: white;
+  border: 1px solid var(--color-text);
+  color: var(--color-text);
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.routine-product input {
+  max-width: 120px;
+}
+
+.routine-page button {
+  background: white;
+  border: 1.5px solid var(--color-text);
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.routine-page button:hover:not(:disabled) {
+  background: var(--color-secondary);
+}
+
+.routine-page button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.routine-page .routine-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.routine-page .routine-primary:hover:not(:disabled) {
+  background: #b90061;
+}
+
+.routine-step-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.routine-step-actions button {
+  padding: 4px 10px;
+}
+
+.routine-add, .routine-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.routine-add label {
+  flex: 1 1 180px;
+}
+
+.routine-actions button {
+  flex: 1 1 120px;
+}
+
+.routine-execute {
+  width: 100%;
+}
+
+.routine-page .routine-delete {
+  align-self: flex-start;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.routine-success, .routine-error, .routine-page .routine-warning {
+  color: #155e38;
+  background: #edf9f0;
+  padding: 10px;
+}
+
+.routine-error, .routine-page .routine-warning {
+  color: #a5163e;
+  background: #fff0f3;
+}
+
+.routine-error p {
+  color: inherit;
+  margin-bottom: 8px;
+}
+
+.routine-history {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.routine-history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.routine-history-entry li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-surface);
+}
+
+.routine-history-entry li span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .routine-grid {
+    grid-template-columns: 1fr;
+  }
+}
