@@ -34,7 +34,7 @@ RETURNS TABLE (
     item_id INTEGER,
     name VARCHAR,
     brand VARCHAR,
-    position INTEGER,
+    "position" INTEGER,
     usage_amount NUMERIC,
     remaining_volume NUMERIC,
     volume_unit VARCHAR
