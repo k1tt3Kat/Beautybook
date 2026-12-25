@@ -1,0 +1,101 @@
+name: Routine management checks
+
+on:
+  push:
+    branches:
+      - feat/v3-routine-management
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Unit tests
+        run: node --test
+
+      - name: Production build
+        run: npm run build
+
+  database:
+    name: Routine SQL checks
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: beautybook
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: beautybook
+        options: >-
+          --health-cmd "pg_isready -U beautybook -d beautybook"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get R3 migrations if missing
+        if: hashFiles('backend/prisma/migrations/4_v3_routines/migration.sql') == ''
+        uses: actions/checkout@v6
+        with:
+          ref: feat/v3-db-migrations-api
+          path: r3-schema
+
+      - name: Apply migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          DIR=backend/prisma/migrations
+
+          if [ ! -f "$DIR/4_v3_routines/migration.sql" ]; then
+            DIR=r3-schema/backend/prisma/migrations
+          fi
+
+          for file in "$DIR"/*/migration.sql; do
+            docker exec -i ${{ job.services.postgres.id }} \
+              psql -X -v ON_ERROR_STOP=1 \
+              -U beautybook -d beautybook < "$file"
+          done
+
+      - name: Check R3 routine management
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cat database/queries/routine_management.sql \
+              database/queries/usage_history.sql \
+              database/tests/v3_routine_checks.sql |
+          docker exec -i ${{ job.services.postgres.id }} \
+            psql -X -v ON_ERROR_STOP=1 \
+            -U beautybook -d beautybook 2>&1 |
+          tee routine-sql-results.txt
+
+      - name: Save SQL results
+        if: always() && hashFiles('routine-sql-results.txt') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: routine-sql-results
+          path: routine-sql-results.txt
