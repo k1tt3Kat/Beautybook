@@ -30,7 +30,9 @@ function Header() {
                 <NavLink to="/" end className="nav-link">
                     Коллекция
                 </NavLink>
-
+                <NavLink to="/routine" className="nav-link">
+                    Моя рутина
+                </NavLink>
                 <NavLink to="/statistics" className="nav-link">
                     Статистика
                 </NavLink>

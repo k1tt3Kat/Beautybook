@@ -1,3 +1,4 @@
+import RoutineStatistics from './RoutineStatistics.jsx'
 import { getCollectionStatistics } from './collectionStatistics.js'
 import { useState, useEffect } from 'react'
 import { apiRequest } from '../api/client'
@@ -357,6 +358,7 @@ export default function StatisticsPage() {
           </div>
         </>
       )}
+      <RoutineStatistics />
     </main>
   )
 }
