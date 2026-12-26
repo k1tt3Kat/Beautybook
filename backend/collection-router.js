@@ -3,6 +3,7 @@ const {
   getEffectiveExpirationDate,
   getExpiryMeta,
 } = require('../frontend/src/utils/expiryStatus.js');
+const { updateCosmeticItem } = require('./inventory-service');
 
 // Проверка номера категории или средства
 function positiveId(value) {
@@ -19,7 +20,7 @@ function parseCalendarDate(value) {
 
   const date = new Date(value);
   if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() < 1 ||
-      date.toISOString().slice(0, 10) !== value) {
+    date.toISOString().slice(0, 10) !== value) {
     return null;
   }
 
@@ -154,12 +155,31 @@ module.exports = function collectionRouter(prisma, requireSession) {
     res.status(201).json(itemResponse(item));
   });
 
-  // Редактирование своего средства
+  // Редактирование средства с защитой от потери остатка
   router.put('/items/:id', async (req, res) => {
     const data = readItem(req.body);
-    if (!data) return res.status(400).json({ message: 'Проверь название, бренд, категорию и дату.' });
-    const item = await prisma.cosmeticItem.update({ where: { id: req.itemId, userId: req.user.id }, data });
-    res.json(itemResponse(item));
+
+    if (!data) {
+      return res.status(400).json({
+        message: 'Проверь название, бренд, категорию и дату.',
+      });
+    }
+
+    const result = await updateCosmeticItem(
+      prisma,
+      req.itemId,
+      req.user.id,
+      data,
+      req.body?.expectedVolume
+    );
+
+    if (result.status !== 200) {
+      return res.status(result.status).json({
+        message: result.message,
+      });
+    }
+
+    res.json(itemResponse(result.item));
   });
 
   // Удаление своего средства
