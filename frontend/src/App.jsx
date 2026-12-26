@@ -12,6 +12,7 @@ import { useAuth } from './hooks/useAuth'
 
 import Header from './components/Header'
 import CollectionPage from './pages/CollectionPage'
+import RoutinePage from './pages/RoutinePage'
 import StatisticsPage from './pages/StatisticsPage'
 import ProfilePage from './pages/ProfilePage'
 import LoginPage from './pages/LoginPage'
@@ -53,7 +54,10 @@ function App() {
                 path="/"
                 element={<CollectionPage />}
               />
-
+              <Route
+                path="/routine"
+                element={<RoutinePage />}
+              />
               <Route
                 path="/statistics"
                 element={<StatisticsPage />}
