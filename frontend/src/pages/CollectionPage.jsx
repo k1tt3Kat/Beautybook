@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { apiRequest } from '../api/client'
-import { CosmeticCollectionSectionV2 } from '../components/CosmeticCollectionSectionV2'
+import { CosmeticCollectionSectionV3 } from '../components/CosmeticCollectionSectionV3'
 import '../styles/beautybook-cards.css'
 import { getCollectionStatistics } from './collectionStatistics'
 
@@ -145,7 +145,7 @@ function CollectionPage() {
       {error && <p role="alert">{error}</p>}
 
       {!loading && !error && (
-        <CosmeticCollectionSectionV2
+        <CosmeticCollectionSectionV3
           items={items}
           categories={categories}
           onCreateItem={handleCreateItem}
