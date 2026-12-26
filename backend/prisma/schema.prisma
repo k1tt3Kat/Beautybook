@@ -13,6 +13,7 @@ model User {
   passwordHash String         @map("password_hash")
   items        CosmeticItem[]
   sessions Session[]
+  routines Routine[]
 
   @@map("app_user")
 }
@@ -40,6 +41,13 @@ model CosmeticItem {
   user     User     @relation(fields: [userId], references: [id])
   category Category @relation(fields: [categoryId], references: [id])
 
+  initialVolume   Decimal?      @map("initial_volume") @db.Decimal(12, 3)
+  remainingVolume Decimal?      @map("remaining_volume") @db.Decimal(12, 3)
+  volumeUnit      String?       @map("volume_unit") @db.VarChar(3)
+  routineItems    RoutineItem[]
+  usage           UsageLog[]
+
+  @@unique([id, userId])
   @@map("cosmetic_item")
 }
 
@@ -51,4 +59,60 @@ model Session {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("app_session")
+}
+model Routine {
+  id          Int                @id @default(autoincrement()) @map("routine_id")
+  userId      Int                @map("user_id")
+  routineType String             @map("routine_type") @db.VarChar(7)
+  user        User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items       RoutineItem[]
+  executions  RoutineExecution[]
+
+  @@unique([userId, routineType])
+  @@unique([id, userId])
+  @@map("routine")
+}
+
+model RoutineItem {
+  routineId   Int          @map("routine_id")
+  itemId      Int          @map("item_id")
+  userId      Int          @map("user_id")
+  position    Int
+  usageAmount Decimal      @map("usage_amount") @db.Decimal(12, 3)
+  routine     Routine      @relation(fields: [routineId, userId], references: [id, userId], onDelete: Cascade)
+  item        CosmeticItem @relation(fields: [itemId, userId], references: [id, userId], onDelete: Cascade)
+
+  @@id([routineId, itemId])
+  @@unique([routineId, position])
+  @@index([itemId, userId])
+  @@map("routine_item")
+}
+
+model RoutineExecution {
+  id            Int        @id @default(autoincrement()) @map("execution_id")
+  routineId     Int        @map("routine_id")
+  userId        Int        @map("user_id")
+  executionDate DateTime   @map("execution_date") @db.Date
+  executedAt    DateTime   @default(now()) @map("executed_at") @db.Timestamptz(6)
+  routine       Routine    @relation(fields: [routineId, userId], references: [id, userId], onDelete: Restrict)
+  usage         UsageLog[]
+
+  @@unique([routineId, executionDate])
+  @@unique([id, userId])
+  @@index([userId, executionDate])
+  @@map("routine_execution")
+}
+
+model UsageLog {
+  executionId Int              @map("execution_id")
+  itemId      Int              @map("item_id")
+  userId      Int              @map("user_id")
+  usedAmount  Decimal          @map("used_amount") @db.Decimal(12, 3)
+  volumeUnit  String           @map("volume_unit") @db.VarChar(3)
+  execution   RoutineExecution @relation(fields: [executionId, userId], references: [id, userId], onDelete: Restrict)
+  item        CosmeticItem     @relation(fields: [itemId, userId], references: [id, userId], onDelete: Restrict)
+
+  @@id([executionId, itemId])
+  @@index([itemId, userId])
+  @@map("usage_log")
 }

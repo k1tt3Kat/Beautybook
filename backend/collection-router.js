@@ -4,12 +4,7 @@ const {
   getExpiryMeta,
 } = require('../frontend/src/utils/expiryStatus.js');
 
-// Проверка номера категории или средства
-function positiveId(value) {
-  if (!/^[1-9]\d*$/.test(String(value))) return undefined;
-  const id = Number(value);
-  return id <= 2147483647 ? id : undefined;
-}
+const { positiveId, readVolumeAmount } = require('./item-input');
 
 // Проверка даты из формы
 function parseCalendarDate(value) {
@@ -36,6 +31,9 @@ function readItem(body) {
     openedAt,
     paoMonths,
     imageUrl,
+    initialVolume,
+    remainingVolume,
+    volumeUnit,
   } = body ?? {};
 
   if (typeof name !== 'string' || !name.trim() || name.trim().length > 255) return;
@@ -76,6 +74,19 @@ function readItem(body) {
     }
 
     data.imageUrl = photo;
+  }
+
+  if ([initialVolume, remainingVolume, volumeUnit].some(value => value !== undefined)) {
+    if (initialVolume === null && remainingVolume === null && volumeUnit === null) {
+      Object.assign(data, { initialVolume: null, remainingVolume: null, volumeUnit: null });
+    } else {
+      const initial = readVolumeAmount(initialVolume);
+      const remaining = readVolumeAmount(remainingVolume);
+      if (!initial || initial.isZero() || !remaining || remaining.gt(initial) ||
+          !['ml', 'g', 'pcs'].includes(volumeUnit)) return;
+      if (volumeUnit === 'pcs' && (!initial.isInteger() || !remaining.isInteger())) return;
+      Object.assign(data, { initialVolume: initial, remainingVolume: remaining, volumeUnit });
+    }
   }
 
   return data;
@@ -149,7 +160,7 @@ module.exports = function collectionRouter(prisma, requireSession) {
   // Добавление средства в свою коллекцию
   router.post('/items', async (req, res) => {
     const data = readItem(req.body);
-    if (!data) return res.status(400).json({ message: 'Проверь название, бренд, категорию и дату.' });
+    if (!data) return res.status(400).json({ message: 'Проверь название, бренд, категорию, даты и объём.' });
     const item = await prisma.cosmeticItem.create({ data: { ...data, userId: req.user.id } });
     res.status(201).json(itemResponse(item));
   });
@@ -157,16 +168,52 @@ module.exports = function collectionRouter(prisma, requireSession) {
   // Редактирование своего средства
   router.put('/items/:id', async (req, res) => {
     const data = readItem(req.body);
-    if (!data) return res.status(400).json({ message: 'Проверь название, бренд, категорию и дату.' });
+    if (!data) return res.status(400).json({ message: 'Проверь название, бренд, категорию, даты и объём.' });
     const item = await prisma.cosmeticItem.update({ where: { id: req.itemId, userId: req.user.id }, data });
     res.json(itemResponse(item));
   });
 
   // Удаление своего средства
   router.delete('/items/:id', async (req, res) => {
-    const { count } = await prisma.cosmeticItem.deleteMany({ where: { id: req.itemId, userId: req.user.id } });
-    if (!count) return res.status(404).json({ message: 'Средство не найдено.' });
-    res.status(204).end();
+    try {
+      const { itemId } = req;
+      const userId = req.user.id;
+      const count = await prisma.$transaction(async tx => {
+        // Удаление средства меняет состав рутин через ON DELETE CASCADE.
+        const routines = await tx.$queryRaw`
+          SELECT r.routine_id AS id
+          FROM routine r JOIN routine_item ri USING (routine_id, user_id)
+          WHERE ri.item_id = ${itemId} AND ri.user_id = ${userId}
+          ORDER BY r.routine_id
+          FOR UPDATE OF r
+        `;
+        const rows = await tx.$queryRaw`
+          SELECT item_id FROM cosmetic_item
+          WHERE item_id = ${itemId} AND user_id = ${userId}
+          FOR UPDATE
+        `;
+        if (!rows.length) return 0;
+
+        const addedToRoutine = await tx.routineItem.findFirst({
+          where: { itemId, userId, routineId: { notIn: routines.map(({ id }) => id) } },
+          select: { routineId: true },
+        });
+        if (addedToRoutine) return null;
+
+        const result = await tx.cosmeticItem.deleteMany({ where: { id: itemId, userId } });
+        return result.count;
+      });
+      if (count === null) {
+        return res.status(409).json({ message: 'Состав рутины изменился. Повтори удаление.' });
+      }
+      if (!count) return res.status(404).json({ message: 'Средство не найдено.' });
+      res.status(204).end();
+    } catch (error) {
+      if (error.code === 'P2003') {
+        return res.status(409).json({ message: 'Нельзя удалить средство с историей использования.' });
+      }
+      throw error;
+    }
   });
 
   return router;
