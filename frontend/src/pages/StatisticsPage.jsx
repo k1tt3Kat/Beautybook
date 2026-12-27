@@ -14,14 +14,14 @@ import pinkHeart from '../assets/decorations/pink-heart.png'
 import './StatisticsPage.css'
 
 const categoryIcons = {
-  1: '01-skincare.png',
-  2: '02-face-makeup.png',
-  3: '03-eyes-brows.png',
-  4: '04-lips.png',
-  5: '05-body-care.png',
-  6: '06-hair-care.png',
-  7: '07-spf.png',
-  8: '08-fragrance.png',
+  'Уход за лицом': '01-skincare.png',
+  'Макияж для лица': '02-face-makeup.png',
+  'Глаза и брови': '03-eyes-brows.png',
+  'Губы': '04-lips.png',
+  'Уход за телом': '05-body-care.png',
+  'Уход за волосами': '06-hair-care.png',
+  'Солнцезащита': '07-spf.png',
+  'Ароматы': '08-fragrance.png',
 }
 
 const percentFormat = new Intl.NumberFormat('ru-RU', {
@@ -30,13 +30,18 @@ const percentFormat = new Intl.NumberFormat('ru-RU', {
 
 export default function StatisticsPage() {
   const [items, setItems] = useState([])
+  const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
     async function loadItems() {
       try {
-        const data = await apiRequest('/items')
+        const [data, categoryData] = await Promise.all([
+          apiRequest('/items'),
+          apiRequest('/categories'),
+        ])
+        setCategories(categoryData)
         setItems(data)
       } catch (err) {
         setError(err.message)
@@ -57,7 +62,7 @@ export default function StatisticsPage() {
     unknownExpiration,
     categoryCounts,
     monthCounts,
-  } = getCollectionStatistics(items)
+  } = getCollectionStatistics(items, new Date(), categories)
 
   const activePercent =
     total === 0 ? 0 : Math.round((active / total) * 100)
@@ -272,9 +277,9 @@ export default function StatisticsPage() {
                   <li key={id}>
 
                     <div className="statistics-category-image">
-                      {categoryIcons[id] && (
+                      {categoryIcons[name] && (
                         <img
-                          src={`${import.meta.env.BASE_URL}${categoryIcons[id]}`}
+                          src={`${import.meta.env.BASE_URL}${categoryIcons[name]}`}
                           alt=""
                         />
                       )}

@@ -1,6 +1,6 @@
 import { getEffectiveExpirationDate, getExpiryMeta } from '../utils/expiryStatus.js'
 
-const categories = [
+const defaultCategories = [
   { id: 1, name: 'Уход за лицом' },
   { id: 2, name: 'Макияж для лица' },
   { id: 3, name: 'Глаза и брови' },
@@ -17,7 +17,7 @@ const monthFormat = new Intl.DateTimeFormat('ru-RU', {
 })
 
 // В items передаётся коллекция текущего пользователя.
-export function getCollectionStatistics(items, today = new Date()) {
+export function getCollectionStatistics(items, today = new Date(), categories = defaultCategories) {
   const year = today.getUTCFullYear()
   const month = today.getUTCMonth()
 
